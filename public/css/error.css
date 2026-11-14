@@ -1,0 +1,113 @@
+/* reset default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* main error page */
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: #f5f7fa;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #2c3e50;
+}
+
+/* error content card */
+.error-container {
+    width: 100%;
+    max-width: 650px;
+    padding: 45px 30px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+}
+
+/* error status or code */
+.error-code {
+    margin-bottom: 18px;
+    color: #b45309;
+    font-size: clamp(48px, 10vw, 80px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* error title */
+.error-title {
+    margin-bottom: 16px;
+    color: #263746;
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 700;
+}
+
+/* error description */
+.error-description {
+    margin-bottom: 28px;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* action buttons */
+.error-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* common button style */
+.error-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* primary button */
+.error-btn-primary {
+    background: #8b5e3c;
+    color: #ffffff;
+}
+
+.error-btn-primary:hover {
+    background: #704729;
+    transform: translateY(-2px);
+}
+
+/* secondary button */
+.error-btn-secondary {
+    background: #ffffff;
+    color: #8b5e3c;
+    border-color: #d6c2b2;
+}
+
+.error-btn-secondary:hover {
+    background: f8f1eb;
+}
+
+/* mobile-layout */
+@media (max-width: 480px) {
+    .error-container {
+        padding: 32px 20px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+    }
+
+    .error-btn {
+        width: 100%;
+    }
+}

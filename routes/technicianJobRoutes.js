@@ -6,17 +6,23 @@ const technicianJobController =
     require("../controllers/technicianJobController");
 
 const {
-    requireRole
+    requireAuth
 } = require("../middleware/auth");
+
+const {
+    requireRole
+} = require("../middleware/role");
 
 router.get(
     "/technician/jobs",
+    requireAuth,
     requireRole("technician"),
     technicianJobController.getTechnicianJobs
 );
 
 router.post(
     "/technician/jobs/:id/status",
+    requireAuth,
     requireRole("technician"),
     technicianJobController.updateJobStatus
 );

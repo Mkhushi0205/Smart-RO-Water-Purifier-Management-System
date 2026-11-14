@@ -72,6 +72,13 @@ const requireRole = (requiredRole) => {
             .trim()
             .toLowerCase();
 
+        if (!expectedRole) {
+            return res.status(500).render("error", {
+                title: "Server Error",
+                message: "Required user role was not configured."
+            });
+        }
+
         console.log(
             "ROLE CHECK :", req.user.email,
             "ACTUAL :", actualRole,

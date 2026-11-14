@@ -23,12 +23,12 @@ const roMachineSchema = new mongoose.Schema(
 
         serialNumber: {
             type: String,
-            rquired: true,
+            required: true,
             trim: true,
             unique: true
         },
 
-        purcheseDate: {
+        purchaseDate: {
             type: Date,
             default: null
         },

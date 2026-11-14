@@ -5,8 +5,12 @@ const serviceController =
     require("../controllers/serviceController");
 
 const {
-    requireRole
+    requireAuth
 } = require("../middleware/auth");
+
+const {
+    requireRole
+} = require("../middleware/role");
 
 router.get(
     "/services", 
@@ -14,7 +18,8 @@ router.get(
 );
 
 router.post(
-    "/book-service", 
+    "/book-service",
+    requireAuth, 
     requireRole("customer"),
     serviceController.bookService
 );

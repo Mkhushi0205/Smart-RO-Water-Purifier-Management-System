@@ -7,6 +7,4 @@ router.get("/", mainController.getHome);
 
 router.get("/about", mainController.getAbout);
 
-router.get("/contact", mainController.getContact);
-
 module.exports = router;

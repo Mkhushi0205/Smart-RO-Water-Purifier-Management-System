@@ -5,7 +5,7 @@ const adminTechnicianController = require(
     "../controllers/admin-technicianController"
 );
 
-const { requireRole } = require("../middleware/auth");
+const { requireRole } = require("../middleware/role");
 
 
 // view technicians

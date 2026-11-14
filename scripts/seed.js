@@ -14,10 +14,10 @@ const seedDatabase = async() => {
         console.log("Starting database seeding...");
 
         // clear old demo users and products
-        await User.deleteMany({});
-        await Product.deleteMany({});
+        // await User.deleteMany({});
+        // await Product.deleteMany({});
 
-        console.log("Old demo data removed.");
+        console.log("Preserving existing users and products.");
 
         // create demo users
         const users = [
@@ -46,7 +46,19 @@ const seedDatabase = async() => {
             }
         ];
 
-        await User.create(users);
+        // await User.create(users);
+        for (const userData of users) {
+            const existinfUser = await User.findOne({
+                email: userData.email
+            });
+
+            if (!existingUser) {
+                await User.create(userData);
+                console.log(`Created user: ${userData.email}`);
+            } else {
+                console.log(`User already exists: ${userData.email}`);
+            }
+        }
 
         console.log("Demo users created.");
 
@@ -79,7 +91,19 @@ const seedDatabase = async() => {
             }
         ];
 
-        await Product.create(products);
+        // await Product.create(products);
+        for (const productData of products) {
+            const existingProduct = await Product.findOne({
+                name: productData.name
+            });
+
+            if (!existingProduct) {
+                await Product.create(productData);
+                console.log(`Created product: ${productData.name}`);
+            } else {
+                console.log(`Product already exists: ${productData.name}`);
+            }
+        }
 
         console.log("Demo products created.");
 

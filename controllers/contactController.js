@@ -18,8 +18,31 @@ exports.postContact = async (req, res) => {
             message
         } = req.body;
 
+        // check required fields
+        if (
+            !name?.trim() ||
+            !email?.trim() ||
+            !phone?.trim() ||
+            !message?.trim()
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please fill in all required  fields."
+            });
+        }
+
+        // validate email format
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]$/;
+
+        if (!email.pattern.test(email.trim())) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter a valid email address."
+            });
+        }
+        
         // basic validation
-        if(!/^[0-9]{10}$/.test(phone)) {
+        if(!/^[0-9]{10}$/.test(phone.trim())) {
             return res.status(400).json({
                 success: false,
                 message: "Please fill in all required fields."
@@ -28,11 +51,11 @@ exports.postContact = async (req, res) => {
 
         // save message to mongo
         const newMessage = await ContactMessage.create({
-            name,
-            email,
-            phone,
-            service,
-            message
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone.trim(),
+            service: service || "",
+            message: message.trim()
         });
 
         console.log(

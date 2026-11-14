@@ -58,7 +58,7 @@ exports.bookService = async (req, res) => {
         const booking = await ServiceBooking.create({
             customer: req.user._id,
             
-            customerName: customer.trim(),
+            customerName: customerName.trim(),
             email: email.trim().toLowerCase(),
             phone: phone.trim(),
             serviceType: serviceType.trim(),
