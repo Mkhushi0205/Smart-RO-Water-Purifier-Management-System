@@ -30,12 +30,15 @@
 
         <aside class="sidebar">
             <ul>
-                <li><a href="#">Dashboard</a></li>
-                <li><a href="#">Assigned jobs</a></li>
-                <li><a href="#">today's Schedule</a></li>
-                <li><a href="#">Complete Service</a></li>
-                <li><a href="#">Update Status</a></li>
-                <li><a href="#">Profile</a></li>
+                <li><a href="/technician-dashboard" class="active">Dashboard</a></li>
+                <li><a href="/technician/jobs">Assigned jobs</a></li>
+                <li><a href="/technician/jobs#today-jobs">today's Schedule</a></li>
+                <li><a href="/technician/jobs">Complete Service</a></li>
+                <li><a href="/technician/jobs">Update Status</a></li>
+                <li><span href="#profile" class="profile-link">
+                    My Profile
+                    <small>Coming Soon</small>
+                </span></li>
             </ul>
         </aside>
 
@@ -53,30 +56,30 @@
              <section class="cards">
 
                 <div class="card">
-                    <h2>8</h2>
+                    <h2><%= statistics.assignedJobs %></h2>
                     <p>Assigned Jobs</p>
                 </div>
 
                 <div class="card">
-                    <h2>5</h2>
-                    <p>completed today</p>
+                    <h2><%= statistics.completedToday %></h2>
+                    <p>Completed today</p>
                 </div>
 
                 <div class="card">
-                    <h2>3</h2>
+                    <h2><%= statistics.pendingJobs %></h2>
                     <p>Pending Services</p>
                 </div>
 
                 <div class="card">
-                    <h2>4.9 ⭐</h2>
-                    <p>Customer Rating</p>
+                    <h2>RO Service</h2>
+                    <p>Technician Department</p>
                 </div>
              </section>
 
              <!-- Quick Action -->
               <section class="action">
 
-                    <h2>quick Actions</h2>
+                    <h2>Quick Actions</h2>
 
                     <div class="action-container">
 
@@ -105,7 +108,7 @@
               </section>
 
               <!-- Today's Jobs -->
-               <section class="table-section">
+               <section class="table-section" id="today-jobs">
                 
                 <h2>Today's Assigned Jobs</h2>
 
@@ -114,37 +117,51 @@
                             <tr>
                                 <th>Customer</th>
                                 <th>Address</th>
-                                <th>service</th>
-                                <th>Time</th>
+                                <th>Service</th>
+                                <th>Date</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
 
                         <tbody>
-                            <tr>
-                                <td>Rahul Sharma</td>
-                                <td>Jhansi</td>
-                                <td>Filter Replacement</td>
-                                <td>10:00 AM</td>
-                                <td class="pending">Pending</td>
-                            </tr>
+                            <% if (todayJobs.length === 0) { %>
+                                <tr>
+                                    <td colspan="5">No jobs scheduled for today.</td>
+                                </tr>
+                            <% } else { %>
+                                <% todayJobs.foreach(job => { %>
+                                    <tr>
+                                        <td>
+                                            <%= job.customerName || "Not Available" %>
+                                        </td>
 
-                            <tr>
-                                <td>Priya Singh</td>
-                                <td>Sipri</td>
-                                <td>RO Installation</td>
-                                <td>2:00 PM</td>
-                                <td class="completed">Completed</td>
-                            </tr>
+                                        <td>
+                                            <%= [job.address, job.city, job.pincode]
+                                                .filter(Boolean).join(" , ") || "Not Available" %>
+                                        </td>
 
-                            <tr>
-                                <td>Amit Verma</td>
-                                <td>Medical College Road</td>
-                                <td>General Service</td>
-                                <td>5:00 PM</td>
-                                <td class="progress">In Progress</td>
-                            </tr>
-                            
+                                        <td>
+                                            <%= job.serviceType %>
+                                        </td>
+
+                                        <td>
+                                            <%= job.preferredDate
+                                                ? new Date(job.preferredDate).toLocaleDateString("en-IN")
+                                                : "Not Available" %>
+                                        </td>
+
+                                        <td>
+                                            <span class="<%= job.status === 'Completed'
+                                                ? 'Completed'
+                                                : job.status === 'In Progress'
+                                                ? 'progress'
+                                                : 'pending' %>">
+                                                <%= job.status %>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } %>
                         </tbody>
 
                     </table>

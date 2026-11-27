@@ -219,6 +219,9 @@ const serviceHistoryRoutes =
 const technicianJobRoutes =
     require("./routes/technicianJobRoutes");
 
+const adminBookingRoutes = 
+    require("./routes/adminBookingRoutes");
+
 
 // LOAD CURRENT USER
 app.use(loadUser);
@@ -250,6 +253,8 @@ app.use("/", roMachineRoutes);
 app.use("/", serviceHistoryRoutes);
 
 app.use("/", technicianJobRoutes);
+
+app.use("/", adminBookingRoutes);
 
 
 // LOCAL SERVER

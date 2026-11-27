@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Admin Dashboard </title>
+    <title> Admin Dashboard | Shanti Enterprises </title>
     
     <link rel="stylesheet" href="/css/admin-dashboard.css"/>
+
 </head>
+
 <body>
     <!-- header, navigation -->
     <header class="dashboard-header">
             <div class="logo">
                 <a href="/">
-                    <img src="/images/logo/logo.png" alt="image">
+                    <img src="/images/logo/logo.png" alt="Shanti Enterprises">
                 </a>
             <div class="logo-text">
                 <h2>M/S Shanti Enterprises</h2>
@@ -27,95 +29,159 @@
 
     <aside class="sidebar">
         <ul>
-            <li><a href="#">Dashboard</a></li>
-            <li><a href="#">Customer</a></li>
-            <li><a href="#">Product</a></li>
-            <li><a href="#">Booking</a></li>
-            <li><a href="#">Technicians</a></li>
-            <li><a href="#">Payments</a></li>
-            <li><a href="#">Reports</a></li>
-            <li><a href="#">Settings</a></li>
+            <li><a href="/admin-dashboard" class="active">Dashboard</a></li>
+            <li><a href="disabled-link">
+                Customer
+                <small>Coming Soon</small>
+            </a></li>
+            <li><a href="/products">Product</a></li>
+            <li><a href="/admin/bookings">Booking</a></li>
+            <li><a href="/admin/technicians">Technicians</a></li>
+            <li><a href="disabled-link">
+                Payments
+                <small>Coming Soon</small>
+            </a></li>
+            <li><a href="disbaled-link">
+                Reports
+                <small>Coming Soon</small>
+            </a></li>
+            <li><a href="disbaled-link">
+                Settings
+                <small>Coming Soon</small>
+            </a></li>
         </ul>
     </aside>
 
         <main class="main-content">
             <section class="welcome">
                 <h1>Welcome, <%= adminName || "Admin" %> 👋</h1>
-                <p id="currentDate">Manage your business from one place</p>
+                <p>Manage your business from one place.</p>
+                <p id="currentDate">
+                    <%= new Date().toLocaleDateString("en-IN", {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    }) %>
+                </p>
             </section>
 
-            <section class="cards">
-                <div class="card">
-                    <h2>520</h2>
+            <!-- statistics -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <h2><%= statistics.totalCustomers %></h2>
                     <p>Total Customers</p>
                 </div>
 
-                <div class="card">
-                    <h2>48</h2>
-                    <p>Products</p>
+                <div class="stat-card">
+                    <h2><%= statistics.totalTechnicians %></h2>
+                    <p>Total Technicians</p>
                 </div>
 
-                <div class="card">
-                    <h2>17</h2>
+                <div class="stat-card">
+                    <h2><%= statistics.totalBookings %></h2>
+                    <p>Total Bookings</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2><%= statistics.totalProducts %></h2>
+                    <p>Total Products</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2><%= statistics.pendingServices %></h2>
                     <p>Pending Services</p>
                 </div>
 
-                <div class="card">
-                    <h2>₹2,35,000</h2>
-                    <p>Monthly Revenue</p>
+                <div class="stat-card">
+                    <h2><%= statistics.assignedServices %></h2>
+                    <p>Assigned Services</p>
                 </div>
+
+                <div class="stat-card">
+                    <h2><%= statistics.inProgressServices %></h2>
+                    <p>In Progress</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2><%= statistics.completedServices %></h2>
+                    <p>Completed Services</p>
+                </div>
+
             </section>
 
-            <section class="actions">
-                <h2>Quick Actions</h2>
-                <div class="action-container">
-                    <div class="action-card">
-                        <h3>+ Add Customer</h3>
-                        <button>Add</button>
-                    </div>
 
-                    <div class="action-card">
-                        <h3>💧 Add Product</h3>
-                        <button>Add</button>
-                    </div>
-
-                    <div class="action-card">
-                        <h3>👨‍🔧 Assign Technician</h3>
-                        <button>Assign</button>
-                    </div>
-
-                    <div class="action-card">
-                        <h3>📊 Generate Report</h3>
-                        <button>View</button>
-                    </div>
-                </div>
-            </section>
-
+            <!-- recent bookings -->
             <section class="action-content">
+
                 <h2>Recent Service Bookings</h2>
-                <table>
-                    <tr>
-                        <th>Customer</th>
-                        <th>Service</th>
-                        <th>Technician</th>
-                        <th>Status</th>
-                    </tr>
 
-                    <tr>
-                        <td>Rahul Sharma</td>
-                        <td>Filter Change</td>
-                        <td>Amit</td>
-                        <td>Pending</td>
-                    </tr>
+                <div class="table-responsive">
 
-                    <tr>
-                        <td>Priya Singh</td>
-                        <td>Installation</td>
-                        <td>Rohit</td>
-                        <td>Complete</td>
-                    </tr>
+                    <table class="dashboard-table">
 
-                </table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Technician</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% if (recentBookings.length === 0) { %>
+                                <tr>
+                                    <td colspan="5" class="empty-message">
+                                        No bookings available
+                                    </td>
+                                </tr>
+
+                                <% } else { %>
+                                    <% recentBookings.forEach(booking => { %>
+                                        <tr>
+                                            <td>
+                                                <%= booking.customer?.fullName ||
+                                                    booking.customerName || "Not Available" %>
+                                            </td>
+
+                                            <td>
+                                                <%= booking.serviceType ||
+                                                    booking.serviceName ||
+                                                    booking.service || "Not Available" %>
+                                            </td>
+
+                                            <td>
+                                                <%= booking.technician?.fullName ||
+                                                 "Not Assigned" %>
+                                            </td>
+
+                                            <td>
+                                                <%= (() => {
+                                                    const date = booking.preferredDate ||
+                                                        booking.bookingDate || booking.date;
+
+                                                    return date && !isNaN(new Date(date).getTime())
+                                                        ? new Date(date).toLocaleDateString("en-IN")
+                                                        : "Date Not Available";
+                                                })() %>
+                                            </td>
+
+                                            <td>
+                                                <span class="status">
+                                                    <%= booking.status || "Pending" %>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                <% } %>
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             </section>
 
